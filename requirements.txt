@@ -1,0 +1,15 @@
+# Audiobook Generator Desktop App - Requirements
+
+# Core dependencies
+google-genai>=0.2.0
+pydub>=0.25.1
+python-dotenv>=1.0.0
+
+# GUI framework
+customtkinter>=5.2.0
+pillow>=10.0.0
+
+# Note: FFmpeg is required for audio processing but must be installed separately
+# Windows: Download from https://ffmpeg.org/download.html
+# macOS: brew install ffmpeg
+# Linux: sudo apt-get install ffmpeg
