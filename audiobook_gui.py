@@ -490,10 +490,20 @@ class AudiobookApp(ctk.CTk):
         self.generate_book_btn.configure(state="normal")
         self.cancel_btn.configure(state="disabled")
         
-        # Ask about BGM
+        # Get chapter folder path
+        from pathlib import Path
+        output_path_obj = Path(output_path)
+        chapter_folder = output_path_obj.parent / f"{output_path_obj.stem}_audio_chapters"
+        
+        # Ask about BGM with detailed location info
+        message = (
+            f"{self.t('audiobook_created', path=output_path)}\n\n"
+            f"Chapter files saved in:\n{chapter_folder}"
+        )
+        
         add_bgm = ask_yes_no(
             self.t('success'),
-            self.t('audiobook_created', path=output_path)
+            message
         )
         
         if add_bgm:
@@ -654,9 +664,10 @@ class AudiobookApp(ctk.CTk):
                 )
                 
                 if success:
+                    message = f"{self.t('audio_saved_msg', path=output_path)}\n\n✅ Generation complete!"
                     self.after(0, lambda: show_info(
                         self.t('audio_saved'),
-                        self.t('audio_saved_msg', path=output_path)
+                        message
                     ))
                 else:
                     self.after(0, lambda: show_error(self.t('failed'), self.t('failed_msg')))
